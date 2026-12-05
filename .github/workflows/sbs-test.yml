@@ -17,5 +17,11 @@ jobs:
       - run: touch local.properties && chmod +x gradlew && ./gradlew assembleGithubDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: sbs-test-apk
-          path: app/build/outputs/apk/github/debug/*.apk
+          name: ytdlnis-v45-arm64-v8a
+          path: app/build/outputs/apk/github/debug/*arm64-v8a*.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ytdlnis-v45-armeabi-v7a
+          path: app/build/outputs/apk/github/debug/*armeabi-v7a*.apk
+          if-no-files-found: error
